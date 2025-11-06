@@ -1,0 +1,161 @@
+<div class="todo-app">
+  <!-- Stats display as reusable component (demonstrates $scope usage) -->
+  <todo-stats></todo-stats>
+
+  <!-- Filter navigation using directive with isolate scope -->
+  <filter-nav
+    filters="todosCtrl.filterOptions"
+    current-filter="todosCtrl.filter"
+  >
+  </filter-nav>
+
+  <!-- Add new todo form -->
+  <form
+    class="add-todo-form"
+    ng-if="todosCtrl.filter !== 'completed'"
+    name="addForm"
+    ng-submit="todosCtrl.onAddSubmit(addForm, newTodo)"
+    novalidate
+  >
+    <div class="form-group">
+      <div ng-if="todosCtrl.showSuccessMessage" class="success-message">
+        Task has been added!
+      </div>
+
+      <label for="title" class="form-label"
+        ><span class="form-required-star">*</span> Title</label
+      >
+      <input
+        type="text"
+        id="title"
+        name="title"
+        ng-model="newTodo.title"
+        placeholder="What needs to be done?"
+        class="form-control"
+        required
+        autofocus
+      />
+      <div
+        class="validation-error"
+        ng-if="addForm.$submitted && addForm.title.$error.required"
+      >
+        Title is required.
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label" for="description">Description</label>
+      <input
+        type="text"
+        id="description"
+        name="description"
+        ng-model="newTodo.description"
+        placeholder="Description"
+        class="form-control"
+      />
+    </div>
+    <button type="submit" class="btn-add">Add Task</button>
+  </form>
+  <div ng-if="todosCtrl.showSuccessEditedMessage" class="success-message">
+    Task has been edited!
+  </div>
+  <!-- Todo list -->
+  <div class="todo-list">
+    <div
+      ng-repeat="todo in todosCtrl.todos | todoFilter:todosCtrl.filter track by todo.id"
+      class="todo-item-wrapper"
+      todo-draggable="todo"
+      todo-drop-target="todo"
+      on-drop="todosCtrl.handleDrop(draggedItem, targetItem)"
+    >
+      <!-- Edit mode -->
+      <div
+        class="todo-edit-form"
+        ng-if="todo === todosCtrl.editing"
+        ng-controller="TodoEditController as editCtrl"
+        ng-init="editCtrl.init(todo, todosCtrl.handleSaveEdit, todosCtrl.handleCancelEdit)"
+      >
+        <todo-edit
+          model="editCtrl.editedTitle"
+          on-press-enter="editCtrl.save()"
+          on-press-cancel="editCtrl.cancel()"
+          placeholder="Title (required)"
+          autofocus="true"
+        ></todo-edit>
+
+        <todo-edit
+          model="editCtrl.editedDescription"
+          placeholder="Description (optional)"
+          on-press-enter="editCtrl.save()"
+          on-press-cancel="editCtrl.cancel()"
+        >
+        </todo-edit>
+
+        <button ng-click="editCtrl.save()" class="btn-save">
+          Save (Enter)
+        </button>
+        <button ng-click="editCtrl.cancel()" class="btn-cancel">
+          Cancel (Esc)
+        </button>
+      </div>
+      <!-- Display mode -->
+      <div
+        ng-if="!todosCtrl.editing || todosCtrl.editing.id !== todo.id"
+        class="todo-item"
+        ng-class="{ completed: todo.completed }"
+      >
+        <div class="todo-content">
+          <input
+            type="checkbox"
+            ng-model="todo.completed"
+            ng-change="todosCtrl.toggleComplete()"
+            class="todo-checkbox"
+          />
+          <div class="todo-text">
+            <!-- One-time binding for title since it only changes via edit -->
+            <div class="todo-title">{{ ::todo.title }}</div>
+            <!-- One-time binding for description display -->
+            <div ng-if="::todo.description" class="todo-description">
+              {{ ::todo.description }}
+            </div>
+          </div>
+        </div>
+        <div class="todo-actions">
+          <button ng-click="todosCtrl.editTodo(todo)" class="btn-edit">
+            Edit
+          </button>
+          <button
+            ng-click="todosCtrl.moveTodo(todo, 'up')"
+            class="btn-move"
+            ng-disabled="!todosCtrl.canMoveUp(todo)"
+          >
+            ↑
+          </button>
+          <button
+            ng-click="todosCtrl.moveTodo(todo, 'down')"
+            class="btn-move"
+            ng-disabled="!todosCtrl.canMoveDown(todo)"
+          >
+            ↓
+          </button>
+          <button ng-click="todosCtrl.deleteTodo(todo)" class="btn-delete">
+            Delete
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Empty state -->
+    <div
+      ng-if="(todosCtrl.todos | todoFilter:todosCtrl.filter).length === 0 && todosCtrl.filter !== 'completed'"
+      class="empty-state"
+    >
+      <p>No tasks found. Add one above!</p>
+    </div>
+    <div
+      ng-if="(todosCtrl.todos | todoFilter:todosCtrl.filter).length === 0 && todosCtrl.filter === 'completed'"
+      class="empty-state"
+    >
+      <p>No completed tasks found.</p>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,33 @@
+{
+  "name": "todo-angularjs",
+  "version": "1.0.0",
+  "description": "Classic TODO app built with AngularJS 1.x demonstrating legacy patterns",
+  "scripts": {
+    "start": "npm run dev",
+    "dev": "webpack serve --config webpack.config.js --mode development --open",
+    "build": "webpack --config webpack.config.js --mode production",
+    "test": "karma start tests/karma.conf.js",
+    "test:ci": "karma start tests/karma.conf.js --single-run"
+  },
+  "dependencies": {
+    "angular": "^1.8.3",
+    "angular-route": "^1.8.3"
+  },
+  "devDependencies": {
+    "angular-mocks": "^1.8.3",
+    "copy-webpack-plugin": "^11.0.0",
+    "css-loader": "^7.1.2",
+    "html-webpack-plugin": "^5.5.0",
+    "http-server": "^14.1.1",
+    "jasmine-core": "^4.6.0",
+    "karma": "^6.4.4",
+    "karma-chrome-launcher": "^3.2.0",
+    "karma-jasmine": "^5.1.0",
+    "karma-webpack": "^5.0.0",
+    "raw-loader": "^4.0.2",
+    "style-loader": "^4.0.0",
+    "webpack": "^5.88.2",
+    "webpack-cli": "^5.1.4",
+    "webpack-dev-server": "^4.15.0"
+  }
+}
