@@ -58,23 +58,12 @@ todoApp.controller("TodoStatsController", [
 
     // Listen for todo changes using $scope.$on (demonstrates $scope requirement!)
     $scope.$on("todoChanged", function (event, eventType, todo) {
-      console.log(
-        "TodoStatsController received todoChanged event:",
-        eventType,
-        todo
-      );
       updateStats();
     });
 
     // Also listen for when todos are initially loaded
     $scope.$on("todosLoaded", function (event) {
-      console.log("TodoStatsController received todosLoaded event");
       updateStats();
-    });
-
-    // Cleanup on destroy (demonstrates $scope lifecycle!)
-    $scope.$on("$destroy", function () {
-      console.log("TodoStatsController destroyed - cleanup");
     });
 
     // Initialize stats on controller creation

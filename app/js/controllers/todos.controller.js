@@ -1,6 +1,6 @@
 /**
- * Main TODO controller
- * Demonstrates: $scope usage, DI annotations, CRUD operations, digest cycle awareness
+ * Main TODOs controller
+ * Demonstrates: $scope usage, DI annotations, CRUD operations, event communication
  */
 "use strict";
 
@@ -15,7 +15,7 @@ todoApp.controller("TodosController", [
   function ($scope, $timeout, todoStorage, filter) {
     var self = this;
 
-    // Initialize $scope properties
+    // Initialize controller properties
     self.todos = [];
     self.editing = null;
     self.showSuccessMessage = false;
@@ -90,7 +90,7 @@ todoApp.controller("TodosController", [
 
     /**
      * Delete todo from list
-     * Removes from $scope.todos array
+     * Removes from self.todos array
      */
     self.deleteTodo = function (todo) {
       var index = self.todos.indexOf(todo);
